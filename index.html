@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Geography & History Fun Facts</title>
+  <title>Geography & History Fun Facts & Quiz</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -19,17 +19,43 @@
     }
     .card {
       background-color: #1e293b;
-      padding: 35px;
+      padding: 32px;
       border-radius: 16px;
-      max-width: 560px;
+      max-width: 600px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
     h1 {
       color: #38bdf8;
       margin-top: 0;
-      font-size: 26px;
+      margin-bottom: 18px;
+      font-size: 25px;
+    }
+    .mode-switch {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      background-color: #0f172a;
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: transparent;
+      color: #94a3b8;
+      transition: 0.2s;
+    }
+    .mode-btn.active {
+      background-color: #334155;
+      color: #f8fafc;
     }
     .badge {
       display: inline-block;
@@ -42,14 +68,19 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-    p {
+    .fact-box {
       font-size: 18px;
       line-height: 1.6;
-      min-height: 100px;
-      margin: 22px 0 28px 0;
+      min-height: 110px;
+      margin: 22px 0;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+    .counter {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 20px;
     }
     .buttons {
       display: flex;
@@ -57,7 +88,7 @@
       justify-content: center;
       flex-wrap: wrap;
     }
-    button {
+    .action-btn {
       border: none;
       padding: 14px 22px;
       font-size: 15px;
@@ -66,7 +97,7 @@
       cursor: pointer;
       transition: transform 0.1s, background-color 0.2s;
     }
-    button:active {
+    .action-btn:active {
       transform: scale(0.97);
     }
     .geo-btn {
@@ -83,22 +114,106 @@
     .hist-btn:hover {
       background-color: #fbbf24;
     }
+    .hidden {
+      display: none;
+    }
+    /* Quiz Styles */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .quiz-question {
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.5;
+      margin: 18px 0 22px 0;
+    }
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .option-btn {
+      background-color: #334155;
+      color: #f8fafc;
+      border: 2px solid transparent;
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: #475569;
+    }
+    .option-btn.correct {
+      background-color: #166534;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+    .option-btn.wrong {
+      background-color: #991b1b;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+    .feedback {
+      min-height: 24px;
+      font-weight: bold;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+    .next-btn {
+      background-color: #38bdf8;
+      color: #0f172a;
+      width: 100%;
+    }
   </style>
 </head>
 <body>
 
   <div class="card">
-    <h1>🌍 Geography & History Facts 🏛️</h1>
-    <div id="category-badge" class="badge">Choose a Category</div>
-    <p id="fact-text">Click a button below to discover a random Geography or History fun fact!</p>
+    <h1>🌍 Geography & History Hub 🏛️</h1>
 
-    <div class="buttons">
-      <button class="geo-btn" onclick="showFact('geography')">🌍 Geography Fact</button>
-      <button class="hist-btn" onclick="showFact('history')">🏛️ History Fact</button>
+    <!-- Mode Switcher -->
+    <div class="mode-switch">
+      <button id="tab-facts" class="mode-btn active" onclick="switchMode('facts')">📖 Fun Facts (30)</button>
+      <button id="tab-quiz" class="mode-btn" onclick="switchMode('quiz')">🧠 Quiz Challenge</button>
+    </div>
+
+    <!-- FUN FACTS SECTION -->
+    <div id="facts-section">
+      <div id="category-badge" class="badge">Choose a Category</div>
+      <div id="fact-text" class="fact-box">Click a button below to explore 30 Geography and History fun facts!</div>
+      <div id="fact-counter" class="counter">Facts discovered: 0</div>
+
+      <div class="buttons">
+        <button class="action-btn geo-btn" onclick="showFact('geography')">🌍 Geography Fact</button>
+        <button class="action-btn hist-btn" onclick="showFact('history')">🏛️ History Fact</button>
+      </div>
+    </div>
+
+    <!-- QUIZ SECTION -->
+    <div id="quiz-section" class="hidden">
+      <div class="quiz-header">
+        <span id="quiz-progress">Question 1 of 10</span>
+        <span id="quiz-score">Score: 0</span>
+      </div>
+      <div id="quiz-badge" class="badge">Geography</div>
+      <div id="quiz-question" class="quiz-question">Question goes here</div>
+      <div id="quiz-options" class="options-grid"></div>
+      <div id="quiz-feedback" class="feedback"></div>
+      <button id="next-question-btn" class="action-btn next-btn hidden" onclick="nextQuestion()">Next Question ➡️</button>
     </div>
   </div>
 
   <script>
+    // 15 GEOGRAPHY FACTS
     const geographyFacts = [
       "Africa is the only continent situated in all four hemispheres: Northern, Southern, Eastern, and Western.",
       "Russia and the United States are less than 4 km apart at the Diomede Islands, yet separated by 21 hours because of the International Date Line.",
@@ -106,9 +221,18 @@
       "Canada has more lakes than the rest of the world's lakes combined—over 2 million lakes.",
       "The Sahara Desert used to be a lush, green savanna with rivers and lakes just 6,000 years ago.",
       "Lesotho, Vatican City, and San Marino are the only three enclaved countries in the world completely surrounded by a single other country.",
-      "Istanbul is the only major city in the world that straddles two continents: Europe and Asia."
+      "Istanbul is the only major city in the world that straddles two continents: Europe and Asia.",
+      "The East African Rift System is slowly pulling the African continent apart—over millions of years, East Africa will split off to form a new ocean basin.",
+      "Lake Baikal in Siberia is the world's oldest and deepest freshwater lake, holding about 20% of all unfrozen freshwater on Earth.",
+      "Australia is wider from east to west than the Moon's diameter (about 4,000 km across vs. the Moon's 3,474 km).",
+      "There is a town in Norway called Å, and a village in Wales with 58 letters in its name.",
+      "90% of Earth's total population lives in the Northern Hemisphere.",
+      "The Sargasso Sea in the North Atlantic is the only sea in the world with no coastline—it is bounded entirely by ocean currents.",
+      "Sudan and Egypt share a triangle of land called Bir Tawil that neither country claims because claiming it would forfeit a much larger, richer territory nearby.",
+      "Mount Kilimanjaro is the tallest free-standing mountain in the world, rising 5,895 meters above sea level without being part of a mountain range."
     ];
 
+    // 15 HISTORY FACTS
     const historyFacts = [
       "Oxford University is older than the Aztec Empire—teaching began at Oxford around 1096, while the Aztec Empire was founded in 1325.",
       "Cleopatra lived closer in time to the 1969 Moon landing than she did to the construction of the Great Pyramid of Giza.",
@@ -116,21 +240,205 @@
       "In 1324, Mansa Musa of the Mali Empire gave away so much gold during his pilgrimage to Mecca that he accidentally crashed the economy of Cairo for a decade.",
       "The shortest war in recorded history lasted only 38 to 45 minutes—the Anglo-Zanzibar War of August 27, 1896.",
       "Woolly mammoths were still alive on Russia's Wrangel Island while the Great Pyramids were being built in Egypt.",
-      "Ancient Romans used crushed mouse brains as toothpaste."
+      "Ancient Romans used crushed mouse brains as toothpaste.",
+      "The Great Wall of China is not a single continuous wall, and sticky rice mortar was mixed into its bricks during the Ming Dynasty to make it extra strong.",
+      "In ancient Egypt, servants were sometimes smeared with honey so flies would swarm them instead of the Pharaoh.",
+      "The Library of Timbuktu in Mali housed hundreds of thousands of medieval manuscripts covering astronomy, medicine, mathematics, and law.",
+      "Before alarm clocks were invented, industrial towns in Britain and Ireland employed 'knocker-uppers' who tapped on bedroom windows with long bamboo poles.",
+      "Vikings reached North America around the year 1000 AD—nearly 500 years before Christopher Columbus.",
+      "In 1932, the Australian military went to war against wild emus—and the emus won.",
+      "Ancient Greeks and Romans rarely drank undiluted wine; they mixed it with water, spices, and sometimes seawater.",
+      "The University of al-Qarawiyyin in Fez, Morocco, founded in 859 AD by Fatima al-Fihri, is recognized as the oldest continuously operating university in the world."
     ];
+
+    // 10 QUIZ QUESTIONS
+    const quizData = [
+      {
+        category: "🌍 Geography",
+        question: "Which continent sits in all four hemispheres (Northern, Southern, Eastern, and Western)?",
+        options: ["Asia", "Africa", "South America", "Australia"],
+        answer: 1
+      },
+      {
+        category: "🏛️ History",
+        question: "Which country actually has more ancient pyramids than Egypt?",
+        options: ["Mexico", "Peru", "Sudan", "Iraq"],
+        answer: 2
+      },
+      {
+        category: "🌍 Geography",
+        question: "Which mountain's peak is the farthest point from Earth's center due to the equatorial bulge?",
+        options: ["Mount Everest", "Mount Kilimanjaro", "Mount Chimborazo", "K2"],
+        answer: 2
+      },
+      {
+        category: "🏛️ History",
+        question: "How long did the shortest war in recorded history (the Anglo-Zanzibar War of 1896) last?",
+        options: ["About 38–45 minutes", "6 hours", "2 days", "1 week"],
+        answer: 0
+      },
+      {
+        category: "🌍 Geography",
+        question: "Which major city straddles two continents: Europe and Asia?",
+        options: ["Cairo", "Athens", "Istanbul", "Moscow"],
+        answer: 2
+      },
+      {
+        category: "🏛️ History",
+        question: "Which university is older than the Aztec Empire?",
+        options: ["Harvard University", "Oxford University", "Stanford University", "Yale University"],
+        answer: 1
+      },
+      {
+        category: "🌍 Geography",
+        question: "Which sea is the only one in the world with no land coastline?",
+        options: ["Red Sea", "Dead Sea", "Sargasso Sea", "Black Sea"],
+        answer: 2
+      },
+      {
+        category: "🏛️ History",
+        question: "Which ruler of the Mali Empire gave away so much gold in 1324 that it crashed Cairo's economy?",
+        options: ["Sundiata Keita", "Mansa Musa", "Askia Muhammad", "Shaka Zulu"],
+        answer: 1
+      },
+      {
+        category: "🌍 Geography",
+        question: "Which country contains more lakes than the rest of the world's lakes combined?",
+        options: ["Finland", "Brazil", "Russia", "Canada"],
+        answer: 3
+      },
+      {
+        category: "🏛️ History",
+        question: "Where is the University of al-Qarawiyyin, the oldest continuously operating university in the world, located?",
+        options: ["Fez, Morocco", "Cairo, Egypt", "Baghdad, Iraq", "Bologna, Italy"],
+        answer: 0
+      }
+    ];
+
+    let factsViewed = 0;
+    let lastGeoIndex = -1;
+    let lastHistIndex = -1;
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function switchMode(mode) {
+      const factsSec = document.getElementById("facts-section");
+      const quizSec = document.getElementById("quiz-section");
+      const tabFacts = document.getElementById("tab-facts");
+      const tabQuiz = document.getElementById("tab-quiz");
+
+      if (mode === "facts") {
+        factsSec.classList.remove("hidden");
+        quizSec.classList.add("hidden");
+        tabFacts.classList.add("active");
+        tabQuiz.classList.remove("active");
+      } else {
+        factsSec.classList.add("hidden");
+        quizSec.classList.remove("hidden");
+        tabFacts.classList.remove("active");
+        tabQuiz.classList.add("active");
+        restartQuiz();
+      }
+    }
 
     function showFact(category) {
       const badge = document.getElementById("category-badge");
       const factText = document.getElementById("fact-text");
+      const counter = document.getElementById("fact-counter");
+
+      factsViewed++;
+      counter.innerText = "Facts discovered: " + factsViewed;
 
       if (category === "geography") {
-        const index = Math.floor(Math.random() * geographyFacts.length);
-        badge.innerText = "🌍 Geography";
+        let index;
+        do {
+          index = Math.floor(Math.random() * geographyFacts.length);
+        } while (index === lastGeoIndex);
+        lastGeoIndex = index;
+
+        badge.innerText = "🌍 Geography (" + (index + 1) + "/" + geographyFacts.length + ")";
         factText.innerText = geographyFacts[index];
       } else {
-        const index = Math.floor(Math.random() * historyFacts.length);
-        badge.innerText = "🏛️ History";
+        let index;
+        do {
+          index = Math.floor(Math.random() * historyFacts.length);
+        } while (index === lastHistIndex);
+        lastHistIndex = index;
+
+        badge.innerText = "🏛️ History (" + (index + 1) + "/" + historyFacts.length + ")";
         factText.innerText = historyFacts[index];
+      }
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      document.getElementById("quiz-score").innerText = "Score: 0";
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      document.getElementById("quiz-progress").innerText = "Question " + (currentQuestion + 1) + " of " + quizData.length;
+      document.getElementById("quiz-badge").innerText = q.category;
+      document.getElementById("quiz-question").innerText = q.question;
+      document.getElementById("quiz-feedback").innerText = "";
+      document.getElementById("next-question-btn").classList.add("hidden");
+
+      const optionsDiv = document.getElementById("quiz-options");
+      optionsDiv.innerHTML = "";
+
+      q.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = option;
+        btn.onclick = () => checkAnswer(index, btn);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIndex, selectedBtn) {
+      const q = quizData[currentQuestion];
+      const buttons = document.querySelectorAll(".option-btn");
+      const feedback = document.getElementById("quiz-feedback");
+
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (selectedIndex === q.answer) {
+        selectedBtn.classList.add("correct");
+        score++;
+        document.getElementById("quiz-score").innerText = "Score: " + score;
+        feedback.style.color = "#4ade80";
+        feedback.innerText = "✅ Correct!";
+      } else {
+        selectedBtn.classList.add("wrong");
+        buttons[q.answer].classList.add("correct");
+        feedback.style.color = "#f87171";
+        feedback.innerText = "❌ Not quite! The correct answer is highlighted in green.";
+      }
+
+      const nextBtn = document.getElementById("next-question-btn");
+      nextBtn.classList.remove("hidden");
+      nextBtn.innerText = currentQuestion < quizData.length - 1 ? "Next Question ➡️" : "See Final Score 🏆";
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("quiz-badge").innerText = "🏆 Quiz Complete";
+        document.getElementById("quiz-question").innerText = "You scored " + score + " out of " + quizData.length + "!";
+        document.getElementById("quiz-options").innerHTML = "";
+        document.getElementById("quiz-feedback").style.color = "#38bdf8";
+        document.getElementById("quiz-feedback").innerText = score >= 8 ? "Amazing job! Geography & History pro!" : "Great effort! Switch back to Fun Facts to brush up and try again.";
+        const nextBtn = document.getElementById("next-question-btn");
+        nextBtn.innerText = "Play Again 🔄";
+        nextBtn.onclick = () => {
+          nextBtn.onclick = nextQuestion;
+          restartQuiz();
+        };
       }
     }
   </script>

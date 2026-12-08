@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geography & History Fun Facts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background-color: #1e293b;
+      padding: 35px;
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      color: #38bdf8;
+      margin-top: 0;
+      font-size: 26px;
+    }
+    .badge {
+      display: inline-block;
+      background-color: #334155;
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      min-height: 100px;
+      margin: 22px 0 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      padding: 14px 22px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.2s;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    .geo-btn {
+      background-color: #38bdf8;
+      color: #0f172a;
+    }
+    .geo-btn:hover {
+      background-color: #7dd3fc;
+    }
+    .hist-btn {
+      background-color: #f59e0b;
+      color: #0f172a;
+    }
+    .hist-btn:hover {
+      background-color: #fbbf24;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🌍 Geography & History Facts 🏛️</h1>
+    <div id="category-badge" class="badge">Choose a Category</div>
+    <p id="fact-text">Click a button below to discover a random Geography or History fun fact!</p>
+
+    <div class="buttons">
+      <button class="geo-btn" onclick="showFact('geography')">🌍 Geography Fact</button>
+      <button class="hist-btn" onclick="showFact('history')">🏛️ History Fact</button>
+    </div>
+  </div>
+
+  <script>
+    const geographyFacts = [
+      "Africa is the only continent situated in all four hemispheres: Northern, Southern, Eastern, and Western.",
+      "Russia and the United States are less than 4 km apart at the Diomede Islands, yet separated by 21 hours because of the International Date Line.",
+      "Mount Chimborazo in Ecuador is the farthest point from Earth's center due to the planet's equatorial bulge—even though Everest is higher above sea level.",
+      "Canada has more lakes than the rest of the world's lakes combined—over 2 million lakes.",
+      "The Sahara Desert used to be a lush, green savanna with rivers and lakes just 6,000 years ago.",
+      "Lesotho, Vatican City, and San Marino are the only three enclaved countries in the world completely surrounded by a single other country.",
+      "Istanbul is the only major city in the world that straddles two continents: Europe and Asia."
+    ];
+
+    const historyFacts = [
+      "Oxford University is older than the Aztec Empire—teaching began at Oxford around 1096, while the Aztec Empire was founded in 1325.",
+      "Cleopatra lived closer in time to the 1969 Moon landing than she did to the construction of the Great Pyramid of Giza.",
+      "Sudan has more ancient pyramids than Egypt—over 200 Nubian pyramids stand in Sudan compared to about 118 in Egypt.",
+      "In 1324, Mansa Musa of the Mali Empire gave away so much gold during his pilgrimage to Mecca that he accidentally crashed the economy of Cairo for a decade.",
+      "The shortest war in recorded history lasted only 38 to 45 minutes—the Anglo-Zanzibar War of August 27, 1896.",
+      "Woolly mammoths were still alive on Russia's Wrangel Island while the Great Pyramids were being built in Egypt.",
+      "Ancient Romans used crushed mouse brains as toothpaste."
+    ];
+
+    function showFact(category) {
+      const badge = document.getElementById("category-badge");
+      const factText = document.getElementById("fact-text");
+
+      if (category === "geography") {
+        const index = Math.floor(Math.random() * geographyFacts.length);
+        badge.innerText = "🌍 Geography";
+        factText.innerText = geographyFacts[index];
+      } else {
+        const index = Math.floor(Math.random() * historyFacts.length);
+        badge.innerText = "🏛️ History";
+        factText.innerText = historyFacts[index];
+      }
+    }
+  </script>
+
+</body>
+</html>
